@@ -2,7 +2,7 @@
 
 // みえかためがね: 色の見え方のちがいを、めがねをかけかえて遊びながら知るゲーム
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LensDefs, ObjectShape, Scene, lensFilter } from "./Art";
 import { ROUNDS, scoreAnswer, type Lens, type Player, type Score } from "./quiz";
 import styles from "./color.module.css";
@@ -157,6 +157,14 @@ function QuizStep({ onNext }: { onNext: () => void }) {
   const [answeredBy, setAnsweredBy] = useState<Player>(0);
   const finished = index >= ROUNDS.length;
   const round = ROUNDS[Math.min(index, ROUNDS.length - 1)];
+  // つぎへ を押すとボタンが消えるので、次の問題（最後は結果）の見出しへフォーカスを移す
+  const headingRef = useRef<HTMLParagraphElement>(null);
+  const movedRef = useRef(false);
+  useEffect(() => {
+    if (!movedRef.current) return;
+    movedRef.current = false;
+    headingRef.current?.focus();
+  }, [index]);
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -164,20 +172,22 @@ function QuizStep({ onNext }: { onNext: () => void }) {
     setAnsweredBy(score.turn);
     setScore(s => scoreAnswer(s, i === round.answer, two));
   };
-  const next = () => { setPicked(null); setIndex(i => i + 1); };
+  const next = () => { movedRef.current = true; setPicked(null); setIndex(i => i + 1); };
   const restart = (twoPlayers: boolean) => {
     setTwo(twoPlayers); setIndex(0); setPicked(null); setScore({ stars: [0, 0], turn: 0 });
   };
 
   const revealed = picked !== null;
   const correct = revealed && picked === round.answer;
+  // 答え合わせ中は答えた人、それ以外は次に答える人を強調する
+  const shownTurn: Player = revealed ? answeredBy : score.turn;
 
   return (
     <div className={styles.split}>
       <div className={styles.stage}>
         {finished ? (
           <div className={styles.finish}>
-            <p className={styles.finishTitle}>{TEXT.done}</p>
+            <p className={styles.finishTitle} ref={headingRef} tabIndex={-1}>{TEXT.done}</p>
             {two ? (
               <>
                 <div className={styles.finishScores}>
@@ -204,9 +214,9 @@ function QuizStep({ onNext }: { onNext: () => void }) {
                 <svg viewBox="0 0 40 20" aria-hidden="true" className={styles.glassesIcon}><circle cx="10" cy="10" r="8" /><circle cx="30" cy="10" r="8" /><path d="M18 10 h4" /></svg>
                 {lensName(round.lens)}
               </span>
-              {two && <span className={styles.qTurn}><PlayerMark p={revealed ? answeredBy : score.turn} />{TEXT.players[revealed ? answeredBy : score.turn]} の ばん</span>}
+              {two && <span className={styles.qTurn}><PlayerMark p={shownTurn} />{TEXT.players[shownTurn]} の ばん</span>}
             </div>
-            <p className={styles.qPrompt} aria-live="polite">
+            <p className={styles.qPrompt} ref={headingRef} tabIndex={-1}>
               {round.kind === "find" ? TEXT.findPrompt(round.target) : TEXT.predictPrompt}
             </p>
             <div className={styles.choices}>
@@ -257,7 +267,7 @@ function QuizStep({ onNext }: { onNext: () => void }) {
         </ol>
         <div className={styles.board}>
           {(two ? [0, 1] as Player[] : [0 as Player]).map(p => (
-            <div key={p} className={styles.boardRow} data-turn={two && !finished && score.turn === p}>
+            <div key={p} className={styles.boardRow} data-turn={two && !finished && shownTurn === p}>
               {two && <PlayerMark p={p} />}
               <span>{two ? TEXT.players[p] : "ほし"}</span>
               <Stars n={score.stars[p]} label={two ? TEXT.players[p] : ""} />

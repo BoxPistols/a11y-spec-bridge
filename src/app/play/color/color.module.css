@@ -188,6 +188,8 @@
 }
 .glassesIcon { width: 32px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.5; }
 .qTurn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.qPrompt:focus, .finishTitle:focus { outline: none; }
+.qPrompt:focus-visible, .finishTitle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .qPrompt { font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; text-align: center; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; }
 .choice {
