@@ -675,6 +675,7 @@
   cursor: pointer;
   transition: border-color .15s, background .15s;
 }
+.stepActions { display: flex; flex-wrap: wrap; gap: 6px; }
 .stepAction:hover { border-color: var(--ink2); background: var(--bg); }
 .stepAction:focus-visible { outline: 2px solid var(--spec); outline-offset: 2px; }
 .welcomeSection {

@@ -60,8 +60,9 @@ const HOME_TEXT = {
   titleLines: ["アクセシビリティの判断を、", "仕様を根拠にすぐ出す"],
   desc: "担当者がいない現場でも、WCAG 2.2・WAI-ARIA・MDN の仕様をもとに OK / NG と理由を返します。結果は受け入れ基準や Claude Code のルールにして、チームに配れます。",
   step1Title: "体験する",
-  step1Desc: "画面を真っ暗にして、読み上げだけでピザを注文する。対応前と対応後で、かかる時間を比べる",
+  step1Desc: "画面を真っ暗にして読み上げだけで注文する。めがねをかけかえて、色の見え方のちがいを遊ぶ",
   step1Action: "暗転チャレンジ",
+  step1Action2: "みえかためがね",
   step2Title: "判断する",
   step2Desc: "迷った UI を質問すると、1 行目に OK / NG、続けて仕様の根拠と直し方を返す",
   step2Action: "質問を選ぶ",
@@ -864,9 +865,15 @@ export default function Page() {
                     <div className={styles.stepTitle}>{HOME_TEXT.step1Title}</div>
                     <div className={styles.stepDesc}>{HOME_TEXT.step1Desc}</div>
                   </div>
-                  <Link href="/experience" className={styles.stepAction}>
-                    {HOME_TEXT.step1Action} {ICO.arrowRight}
-                  </Link>
+                  {/* 体験は 2 つ: 読み上げ（暗転チャレンジ）と色の見え方（みえかためがね） */}
+                  <div className={styles.stepActions}>
+                    <Link href="/experience" className={styles.stepAction}>
+                      {HOME_TEXT.step1Action} {ICO.arrowRight}
+                    </Link>
+                    <Link href="/play/color" className={styles.stepAction}>
+                      {HOME_TEXT.step1Action2} {ICO.arrowRight}
+                    </Link>
+                  </div>
                 </li>
                 <li className={styles.step}>
                   <span className={styles.stepNum} aria-hidden="true">2</span>
