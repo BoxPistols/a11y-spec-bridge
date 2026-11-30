@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LensDefs, ObjectShape, Scene, lensFilter } from "./Art";
+import { FixMission } from "./FixMission";
 import { ROUNDS, scoreAnswer, type Lens, type Player, type Score } from "./quiz";
 import styles from "./color.module.css";
 
@@ -47,15 +48,6 @@ const TEXT = {
   done: "クイズ おわり",
   winner: (n: string) => `${n} の かち！`,
   draw: "ひきわけ！",
-  fixTitle: "いろ だけに たよらない",
-  glassesOn: "めがね",
-  addShape: "かたち",
-  addText: "もじ",
-  addLine: "せんのもよう",
-  ruleTitle: "これが WCAG 1.4.1「色の使用」",
-  ruleBody: "いろ だけで つたえず、かたち・もじ・もようも そえる",
-  askSpec: "SpecBridge で しらべる",
-  toDark: "くらやみチャレンジ",
 } as const;
 
 // 星の数
@@ -290,100 +282,6 @@ function ChoiceButton({ i, picked, answer, onPick, label, children }: { i: numbe
   );
 }
 
-// ③ なおす
-function FixStep() {
-  const [lens, setLens] = useState<Lens>("deutan");
-  const [on, setOn] = useState(true);
-  const [shape, setShape] = useState(false);
-  const [text, setText] = useState(false);
-  const [line, setLine] = useState(false);
-  const f = on ? lensFilter(lens) : undefined;
-  const RED = "#d7301f", GREEN = "#33a02c";
-  const fixed = shape && text;
-
-  return (
-    <div className={styles.split}>
-      <div className={styles.stage}>
-        <div className={styles.fixCards}>
-          {/* ボタン */}
-          <figure className={styles.fixCard}>
-            <svg viewBox="0 0 320 200" className={styles.fixArt} role="img" aria-label="すすむ と とまる の ボタン">
-              <g filter={f}>
-                <rect width="320" height="200" rx="16" fill="#fbf8f1" />
-                {[{ x: 30, c: GREEN, label: "すすむ", icon: "M-12 -14 L14 0 L-12 14Z" }, { x: 170, c: RED, label: "とまる", icon: "M-12 -12 h24 v24 h-24Z" }].map(b => (
-                  <g key={b.label} transform={`translate(${b.x} 50)`}>
-                    <rect width="120" height="100" rx="20" fill={b.c} />
-                    <rect width="120" height="100" rx="20" fill="url(#fixShine)" />
-                    {shape && <path d={b.icon} transform={`translate(60 ${text ? 38 : 50})`} fill="#fff" />}
-                    {text && <text x="60" y={shape ? 80 : 58} textAnchor="middle" fontSize="20" fontWeight="700" fill="#fff">{b.label}</text>}
-                  </g>
-                ))}
-              </g>
-              <defs>
-                <linearGradient id="fixShine" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0.25" /><stop offset="1" stopColor="#000" stopOpacity="0.12" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <figcaption>どっちが「すすむ」？</figcaption>
-          </figure>
-          {/* グラフ */}
-          <figure className={styles.fixCard}>
-            <svg viewBox="0 0 320 200" className={styles.fixArt} role="img" aria-label="りんご と なし の かず の グラフ">
-              <g filter={f}>
-                <rect width="320" height="200" rx="16" fill="#fbf8f1" />
-                {[40, 80, 120, 160].map(y => <path key={y} d={`M24 ${y} H256`} stroke="#e3ddd0" />)}
-                {[
-                  { c: RED, pts: [[34, 150], [88, 120], [142, 128], [196, 80], [250, 60]], label: "りんご", mark: "circle", dash: undefined },
-                  { c: GREEN, pts: [[34, 130], [88, 140], [142, 100], [196, 110], [250, 90]], label: "なし", mark: "tri", dash: "8 6" },
-                ].map(s => (
-                  <g key={s.label}>
-                    <polyline points={s.pts.map(p => p.join(",")).join(" ")} fill="none" stroke={s.c} strokeWidth="5" strokeLinejoin="round" strokeDasharray={line ? s.dash : undefined} />
-                    {shape && s.pts.map(([x, y]) => s.mark === "circle"
-                      ? <circle key={x} cx={x} cy={y} r="7" fill={s.c} stroke="#fff" strokeWidth="2" />
-                      : <path key={x} d={`M${x} ${y - 9} L${x + 8} ${y + 6} H${x - 8}Z`} fill={s.c} stroke="#fff" strokeWidth="2" />)}
-                    {text && <text x={262} y={s.pts[4][1] + 5} fontSize="15" fontWeight="700" fill={s.c}>{s.label}</text>}
-                  </g>
-                ))}
-              </g>
-            </svg>
-            <figcaption>どっちが「りんご」？</figcaption>
-          </figure>
-        </div>
-        <div className={styles.rule} data-done={fixed}>
-          <p className={styles.ruleTitle}>{fixed ? "○ " : ""}{TEXT.ruleTitle}</p>
-          <p>{TEXT.ruleBody}</p>
-          <div className={styles.row}>
-            <Link href="/" className={styles.primaryLink}>{TEXT.askSpec} ▶</Link>
-            <Link href="/experience" className={styles.secondaryLink}>{TEXT.toDark} ▶</Link>
-          </div>
-        </div>
-      </div>
-      <aside className={styles.panel}>
-        <button type="button" className={styles.switch} role="switch" aria-checked={on} onClick={() => setOn(v => !v)}>
-          <span className={styles.switchTrack}><span className={styles.switchThumb} /></span>
-          {TEXT.glassesOn} {on ? "ON" : "OFF"}
-        </button>
-        <div className={styles.lensGridSmall} role="group" aria-label="めがね">
-          {LENSES.filter(l => l.id !== "normal" && l.id !== "blur").map(l => <LensButton key={l.id} lens={l} active={lens === l.id} onClick={() => { setLens(l.id); setOn(true); }} />)}
-        </div>
-        <div className={styles.addList} role="group" aria-label="たす">
-          {[
-            { k: "shape", v: shape, set: setShape, label: TEXT.addShape, icon: "▲●" },
-            { k: "text", v: text, set: setText, label: TEXT.addText, icon: "あ" },
-            { k: "line", v: line, set: setLine, label: TEXT.addLine, icon: "┅" },
-          ].map(a => (
-            <button key={a.k} type="button" className={styles.addBtn} aria-pressed={a.v} onClick={() => a.set(x => !x)}>
-              <span className={styles.addIcon} aria-hidden="true">{a.icon}</span>
-              <span>＋ {a.label}</span>
-            </button>
-          ))}
-        </div>
-      </aside>
-    </div>
-  );
-}
-
 export default function ColorGamePage() {
   const [step, setStep] = useState<Step>("look");
   const order: Step[] = ["look", "quiz", "fix"];
@@ -410,7 +308,7 @@ export default function ColorGamePage() {
       </header>
       {step === "look" && <LookStep onNext={() => setStep("quiz")} />}
       {step === "quiz" && <QuizStep onNext={() => setStep("fix")} />}
-      {step === "fix" && <FixStep />}
+      {step === "fix" && <FixMission />}
     </main>
   );
 }
