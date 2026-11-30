@@ -29,6 +29,6 @@ export function friendReply(mission: Mission, added: Added, shown: boolean): { o
     return { ok: true, text: added.text ? "わかった！「すすむ」って かいてある！" : "わかった！ ▶ の ほうが すすむ だね！" };
   }
   if (added.text) return { ok: true, text: "わかった！ せんに「りんご」って かいてある！" };
-  if (added.shape) return { ok: true, text: "わかった！ ● の せんが りんご だね！" };
-  return { ok: true, text: "わかった！ つながった せんが りんご だね！" };
+  if (added.shape) return { ok: true, text: "わかった！ はんれいを みたら、● が りんご だね！" };
+  return { ok: true, text: "わかった！ はんれいを みたら、つながった せんが りんご だね！" };
 }

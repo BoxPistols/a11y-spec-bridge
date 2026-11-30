@@ -100,7 +100,17 @@ function GraphArt({ filter, added, picked }: { filter?: string; added: Added; pi
     <svg viewBox="0 0 320 200" className={styles.fixArt} role="img" aria-label="りんご と なし の かず の グラフ">
       <g filter={filter}>
         <rect width="320" height="200" rx="16" fill="#fbf8f1" />
-        {[40, 80, 120, 160].map(y => <path key={y} d={`M24 ${y} H256`} stroke="#e3ddd0" />)}
+        {[50, 90, 130, 170].map(y => <path key={y} d={`M24 ${y} H256`} stroke="#e3ddd0" />)}
+        {/* 凡例。最初は色だけで、足したかたち・せんのもようが凡例にも出る */}
+        {series.map((s, i) => (
+          <g key={`legend-${s.label}`} transform={`translate(${36 + i * 100} 22)`}>
+            <path d="M0 0 H28" stroke={s.c} strokeWidth="5" strokeDasharray={added.line ? s.dash : undefined} />
+            {added.shape && (s.mark === "circle"
+              ? <circle cx="14" cy="0" r="6" fill={s.c} stroke="#fff" strokeWidth="2" />
+              : <path d="M14 -8 L21 5 H7Z" fill={s.c} stroke="#fff" strokeWidth="2" />)}
+            <text x="36" y="5" fontSize="14" fontWeight="700" fill="#2b2620">{s.label}</text>
+          </g>
+        ))}
         {series.map(s => (
           <g key={s.label}>
             <polyline points={s.pts.map(p => p.join(",")).join(" ")} fill="none" stroke={s.c} strokeWidth="5" strokeLinejoin="round" strokeDasharray={added.line ? s.dash : undefined} />
@@ -111,7 +121,7 @@ function GraphArt({ filter, added, picked }: { filter?: string; added: Added; pi
           </g>
         ))}
       </g>
-      {picked && <Pick x={228} y={30} />}
+      {picked && <Pick x={250} y={34} />}
     </svg>
   );
 }
