@@ -254,7 +254,57 @@
 .finishScore { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; }
 .finishWin { font-size: 24px; font-weight: 900; }
 
-/* ── なおす ── */
+/* ── なおす（おたすけミッション） ── */
+.missionHead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.missionTitle { font-size: clamp(20px, 2.2vw, 26px); font-weight: 900; }
+.missionGoal { flex-basis: 100%; color: var(--ink2); font-weight: 700; }
+.friendRow { display: flex; align-items: center; gap: 14px; }
+.friend { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.friendFace { width: 64px; height: 64px; }
+.friendName { font-size: 12px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.bubble {
+  position: relative;
+  display: flex; flex-direction: column; gap: 2px;
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  font-size: 16px; font-weight: 700;
+}
+.bubble::before {
+  content: "";
+  position: absolute; left: -9px; top: 50%;
+  width: 14px; height: 14px; margin-top: -7px;
+  background: inherit;
+  border: inherit; border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.bubble[data-ok="true"] { border-color: #a9d5b5; background: #eef8f0; }
+.bubbleAsk { font-size: 13px; color: var(--ink2); }
+.fixCardMain {
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  text-align: center;
+}
+.fixCardMain .fixArt { max-height: calc(100dvh - 360px); min-height: 220px; }
+.fixCaption { font-size: 13px; font-weight: 700; color: var(--ink2); }
+.how { display: flex; flex-direction: column; gap: 6px; list-style: none; }
+.how li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; font-weight: 800; color: var(--ink2); }
+.how li[data-state="now"] { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+.how li[data-state="done"] { color: var(--good); }
+.howNum { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); font-size: 13px; flex: none; }
+.how li[data-state="now"] .howNum { background: var(--ink); color: #fff; }
+.how li[data-state="done"] .howNum { background: #eef8f0; color: var(--good); }
+.clear { display: flex; flex-direction: column; gap: 16px; max-width: 1200px; margin: 0 auto; }
+.clearHead { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.clearTitle { font-size: 28px; font-weight: 900; }
+.clearHead .stars { font-size: 32px; }
+.clearCards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .clearCards { grid-template-columns: 1fr; } }
+
 .fixCards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 640px) { .fixCards { grid-template-columns: 1fr; } }
 .fixCard {

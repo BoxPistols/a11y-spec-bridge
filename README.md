@@ -63,9 +63,11 @@
 
 答えるとめがねが外れて、本物の色が出ます。ふたりモードでは、交代で答えて星の数を競います（プレイヤーは色だけでなく ● と ▲ の形でも区別しています）。
 
-| 答えたあと（めがねが外れる） | ③ なおす: 色だけのボタンとグラフに、形・文字・線の模様を足す |
+| 答えたあと（めがねが外れる） | ③ なおす（おたすけミッション）: D 型のともだちが見分けられるように直して、見せる |
 |---|---|
-| ![答え合わせ](docs/images/color-quiz-reveal.jpg) | ![形と文字を足すと伝わる](docs/images/color-fix-after.jpg) |
+| ![答え合わせ](docs/images/color-quiz-reveal.jpg) | ![ともだちが「わかった！」と言えばクリア](docs/images/color-fix-after.jpg) |
+
+おたすけミッションは 2 問（ボタン・グラフ）です。どうぐ（かたち・もじ・せんのもよう）を足して「ともだちに みせる」を押し、ともだちが「わかった！」と言えばクリアです。色だけのまま見せると「まだ わからない」と返ってきます。判定は `mission.ts` の `canTell()` で、テストがあります。
 
 最後は「色だけで伝えない」（WCAG 1.4.1 色の使用）を体験として回収し、SpecBridge の質問と暗転チャレンジへつなげます。
 
@@ -149,7 +151,7 @@
 | ファイル取り込み | pdf-parse | ^1.1 | `serverExternalPackages` で外部化 |
 | クロール | Node `https` + 正規表現 | — | 依存ゼロの軽量 HTML→テキスト変換（cheerio / turndown は依存に残るが crawl.ts では未使用） |
 | スクリプト実行 | tsx | ^4 | `scripts/*.ts` を直接実行 |
-| テスト | Vitest + happy-dom | ^4 / ^20 | 18 ファイル / 222 テスト |
+| テスト | Vitest + happy-dom | ^4 / ^20 | 19 ファイル / 227 テスト |
 | ホスティング | Vercel | — | API ルートの `maxDuration: 30` |
 
 ---
@@ -673,6 +675,7 @@ npm test   # vitest run
 | `cronAuth.test.ts` | 定期実行からの呼び出しの確認 |
 | `colorVision.test.ts` | 色の見え方の変換・色差 |
 | `play/color/quiz.test.ts` | クイズの色の組が、めがねで似て見えること・星と交代 |
+| `play/color/mission.test.ts` | おたすけミッションのクリア判定と、ともだちの返事 |
 | `experience/scoring.test.ts` | 暗転チャレンジの星の数・分からない言葉の判定・結果に並べる行 |
 | `virtualReader.test.ts` | 読み上げ順・アクセシブルネーム・対応前 / 対応後の読み上げ文 |
 
